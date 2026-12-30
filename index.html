@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>LUMIN — Your AI Life Path Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbfaff; --surface:#ffffff; --surface2:#f3efff; --ink:#1d1038; --muted:#655b85;
+  --violet:#6d28d9; --violet2:#8b5cf6; --lilac:#c4b5fd; --pink:#ec4899; --gold:#f59e0b;
+  --line:#e6defa; --deep:#170a33; --deep2:#2a1458;
+  --shadow:0 24px 60px rgba(76,29,149,.14); --radius:22px;
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#0d0620;--surface:#1a0f38;--surface2:#24144d;--ink:#f4f0ff;--muted:#b9aede;--line:#382465;--shadow:0 24px 60px rgba(0,0,0,.45)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));overflow-x:hidden}
+h1,h2,h3{font-family:Sora,sans-serif;line-height:1.12;margin:0}
+p{margin:0}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;min-height:44px}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:13px 24px;font-weight:800;text-decoration:none;transition:transform .18s,box-shadow .18s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:linear-gradient(120deg,var(--violet),var(--pink));color:#fff;box-shadow:0 14px 32px rgba(109,40,217,.35)}
+.btn-ghost{background:var(--surface);color:var(--violet);border:1.5px solid var(--line)}
+@media(prefers-color-scheme:dark){.btn-ghost{color:var(--lilac)}}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--violet)}
+@media(prefers-color-scheme:dark){.eyebrow{color:var(--lilac)}}
+.eyebrow::before{content:"";width:26px;height:2px;background:linear-gradient(90deg,var(--violet),var(--pink));border-radius:2px}
+section{padding:84px 0}
+.sec-head{max-width:680px;margin-bottom:42px}
+.sec-head h2{font-size:clamp(1.9rem,4.5vw,2.9rem);margin:12px 0 12px;letter-spacing:-.02em}
+.sec-head p{color:var(--muted);font-size:1.05rem}
+.grad{background:linear-gradient(100deg,var(--violet),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:11px;font-family:Sora;font-weight:800;font-size:1.3rem;letter-spacing:.22em;text-decoration:none}
+.logo-mark{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,var(--violet),var(--pink));display:grid;place-items:center;color:#fff;font-size:1.15rem;box-shadow:0 10px 24px rgba(109,40,217,.4)}
+.nav-links{display:flex;gap:6px;align-items:center}
+.nav-links a{text-decoration:none;font-weight:700;font-size:.92rem;padding:10px 13px;border-radius:999px;color:var(--muted)}
+.nav-links a:hover{color:var(--violet);background:var(--surface2)}
+.nav-cta{padding:10px 20px!important;background:linear-gradient(120deg,var(--violet),var(--pink));color:#fff!important}
+@media(max-width:760px){.nav-links a:not(.nav-cta){display:none}}
+
+/* HERO */
+.hero{position:relative;background:radial-gradient(900px 520px at 85% -10%,rgba(139,92,246,.35),transparent 60%),radial-gradient(700px 500px at -10% 30%,rgba(236,72,153,.18),transparent 60%),linear-gradient(180deg,var(--surface2),var(--bg));overflow:hidden;padding:72px 0 90px}
+#stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(2.6rem,6.2vw,4.4rem);letter-spacing:-.03em;margin:18px 0}
+.hero-sub{font-size:1.14rem;color:var(--muted);max-width:540px}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin:32px 0 40px}
+.hero-stats{display:flex;gap:36px;flex-wrap:wrap}
+.stat b{font-family:Sora;font-size:1.7rem;display:block;line-height:1.1}
+.stat span{font-size:.85rem;color:var(--muted);font-weight:600}
+.pill{display:inline-flex;gap:8px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 16px 7px 9px;font-size:.85rem;font-weight:700;box-shadow:var(--shadow)}
+.pill i{font-style:normal;background:linear-gradient(120deg,var(--violet),var(--pink));color:#fff;border-radius:999px;padding:3px 11px;font-size:.75rem}
+
+/* phone */
+.phone-wrap{position:relative;display:flex;justify-content:center}
+.orbit{position:absolute;width:480px;height:480px;max-width:110vw;aspect-ratio:1;border:1.5px dashed color-mix(in srgb,var(--violet2) 45%,transparent);border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%);animation:spin 46s linear infinite}
+.orbit::before,.orbit::after{content:"";position:absolute;width:14px;height:14px;border-radius:50%;background:var(--pink);box-shadow:0 0 22px var(--pink)}
+.orbit::before{top:6%;left:14%}
+.orbit::after{bottom:4%;right:18%;background:var(--gold);box-shadow:0 0 22px var(--gold);width:10px;height:10px}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.phone{position:relative;width:min(360px,88vw);background:var(--deep);border-radius:44px;padding:12px;box-shadow:0 40px 90px rgba(23,10,51,.45);transform:rotate(2deg)}
+.screen{background:linear-gradient(180deg,#24104e,#170a33);border-radius:34px;padding:24px 20px 20px;color:#fff;min-height:560px;display:flex;flex-direction:column}
+.screen-top{display:flex;justify-content:space-between;align-items:center;font-size:.78rem;color:#cbbcf5;font-weight:700}
+.orb{width:92px;height:92px;margin:26px auto 14px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff,#c4b5fd 34%,#7c3aed 68%,#db2777);box-shadow:0 0 60px rgba(167,139,250,.85),inset -12px -14px 30px rgba(76,29,149,.55);animation:breathe 4.5s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.screen h3{text-align:center;font-size:1.25rem}
+.screen .tag{text-align:center;color:#cbbcf5;font-size:.88rem;margin:6px 0 20px}
+.bubble{border-radius:18px;padding:13px 16px;font-size:.92rem;margin-bottom:10px;max-width:92%}
+.bubble.ai{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);border-bottom-left-radius:6px}
+.bubble.me{background:linear-gradient(120deg,var(--violet),var(--pink));margin-left:auto;border-bottom-right-radius:6px}
+.affirm-chip{margin-top:auto;background:rgba(255,255,255,.08);border:1px dashed rgba(196,181,253,.5);border-radius:16px;padding:13px 16px;font-size:.88rem}
+.affirm-chip b{color:#f9a8d4;display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:3px}
+.float-card{position:absolute;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 16px;box-shadow:var(--shadow);font-size:.85rem;font-weight:700;display:flex;gap:10px;align-items:center;z-index:2}
+.float-card small{display:block;color:var(--muted);font-weight:600}
+.fc1{top:9%;left:-4%}.fc2{bottom:10%;right:-3%}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.fc1{left:0}.fc2{right:0}}
+@media(max-width:480px){.float-card{display:none}.hero{padding:48px 0 64px}}
+
+/* feature marquee */
+.strip{background:var(--deep);color:#e9e2ff;padding:18px 0;overflow:hidden}
+.strip-track{display:flex;gap:44px;white-space:nowrap;font-family:Sora;font-weight:700;font-size:.95rem;animation:slide 30s linear infinite;width:max-content}
+.strip-track span::after{content:"✦";margin-left:44px;color:var(--pink)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* features */
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.feat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px;text-align:left;color:var(--ink);transition:transform .2s,border-color .2s,box-shadow .2s;width:100%}
+.feat:hover{transform:translateY(-5px);border-color:var(--lilac);box-shadow:var(--shadow)}
+.feat .ic{width:54px;height:54px;border-radius:17px;display:grid;place-items:center;font-size:1.5rem;margin-bottom:18px}
+.feat h3{font-size:1.14rem;margin-bottom:8px}
+.feat p{color:var(--muted);font-size:.95rem}
+.feat .try{margin-top:16px;font-weight:800;font-size:.86rem;color:var(--violet)}
+@media(prefers-color-scheme:dark){.feat .try{color:var(--lilac)}}
+.feat.wide{grid-column:span 2;background:linear-gradient(120deg,var(--deep2),var(--violet));color:#fff;border:0}
+.feat.wide p{color:#ddd2ff}.feat.wide .try{color:#f9a8d4}
+@media(max-width:900px){.feat-grid{grid-template-columns:1fr 1fr}.feat.wide{grid-column:span 2}}
+@media(max-width:560px){.feat-grid{grid-template-columns:1fr}.feat.wide{grid-column:span 1}}
+
+/* try / chat */
+.try-sec{background:linear-gradient(180deg,var(--surface2),var(--bg))}
+.app-grid{display:grid;grid-template-columns:340px 1fr;gap:24px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
+.panel h3{font-size:1.2rem;margin-bottom:6px}
+.panel .hint{color:var(--muted);font-size:.9rem;margin-bottom:20px}
+.field{margin-bottom:15px}
+.field label{display:block;font-weight:800;font-size:.83rem;margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;border:1.5px solid var(--line);border-radius:13px;padding:12px 14px;background:var(--bg);color:var(--ink);min-height:48px}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--violet2);border-color:transparent}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:9px 16px;font-weight:700;font-size:.88rem;min-height:40px}
+.chip.on{background:linear-gradient(120deg,var(--violet),var(--pink));color:#fff;border-color:transparent}
+.chat-panel{display:flex;flex-direction:column;padding:0;overflow:hidden}
+.chat-head{display:flex;align-items:center;gap:13px;padding:18px 24px;border-bottom:1px solid var(--line);background:var(--surface)}
+.chat-orb{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff,#c4b5fd 36%,#7c3aed 70%,#db2777);box-shadow:0 0 26px rgba(167,139,250,.7);flex:none}
+.chat-head b{font-family:Sora;display:block;line-height:1.25}
+.chat-head span{font-size:.82rem;color:var(--muted);font-weight:600}
+.dot{width:9px;height:9px;border-radius:50%;background:#22c55e;display:inline-block;margin-right:5px}
+.chat-body{padding:24px;display:flex;flex-direction:column;gap:12px;height:430px;overflow-y:auto;background:radial-gradient(500px 300px at 90% 0,rgba(139,92,246,.12),transparent 60%),var(--bg)}
+.msg{max-width:84%;padding:13px 17px;border-radius:19px;font-size:.96rem;white-space:pre-line;animation:pop .3s ease}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+.msg.ai{background:var(--surface);border:1px solid var(--line);border-bottom-left-radius:6px;align-self:flex-start}
+.msg.me{background:linear-gradient(120deg,var(--violet),var(--pink));color:#fff;border-bottom-right-radius:6px;align-self:flex-end}
+.msg.typing{color:var(--muted);font-weight:700}
+.quick{display:flex;gap:8px;flex-wrap:wrap;padding:14px 20px 0}
+.chat-input{display:flex;gap:10px;padding:16px 20px 20px}
+.chat-input input{flex:1;border:1.5px solid var(--line);border-radius:999px;padding:13px 20px;background:var(--bg);color:var(--ink);min-height:50px;min-width:0}
+.chat-input input:focus{outline:2px solid var(--violet2)}
+.send{border:0;border-radius:50%;width:50px;height:50px;flex:none;background:linear-gradient(120deg,var(--violet),var(--pink));color:#fff;font-size:1.15rem}
+@media(max-width:900px){.app-grid{grid-template-columns:1fr}.chat-body{height:380px}}
+
+/* affirmation + breathing + art */
+.trio{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:20px;align-items:stretch}
+.affirm-card{background:linear-gradient(140deg,var(--deep2),var(--violet) 60%,var(--pink));color:#fff;border-radius:var(--radius);padding:34px;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+.affirm-card .date{font-size:.8rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#f9a8d4}
+.affirm-card blockquote{font-family:Sora;font-size:clamp(1.35rem,2.6vw,1.8rem);line-height:1.4;margin:18px 0 10px;font-weight:600}
+.affirm-card .sub{color:#e3d9ff;font-size:.95rem}
+.affirm-actions{display:flex;gap:10px;margin-top:auto;padding-top:26px;flex-wrap:wrap}
+.btn-white{background:#fff;color:var(--violet)}
+.btn-outline-w{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55)}
+.mini-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.mini-card h3{font-size:1.12rem}
+.mini-card p{color:var(--muted);font-size:.92rem;margin:8px 0 18px}
+.breath{width:128px;height:128px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ede9fe,var(--lilac) 45%,var(--violet2));display:grid;place-items:center;color:#fff;font-family:Sora;font-weight:800;transition:transform 4s ease-in-out;box-shadow:0 0 44px rgba(139,92,246,.5);margin:8px 0 18px}
+#artCanvas{width:100%;aspect-ratio:1;border-radius:16px;border:1px solid var(--line);margin-bottom:16px;background:var(--surface2)}
+.mood-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:16px}
+@media(max-width:900px){.trio{grid-template-columns:1fr}}
+
+/* roadmap */
+.road-grid{display:grid;grid-template-columns:360px 1fr;gap:24px;align-items:start}
+.steps{display:flex;flex-direction:column;gap:0}
+.step{display:flex;gap:20px;position:relative;padding-bottom:26px}
+.step::before{content:"";position:absolute;left:25px;top:56px;bottom:0;width:2px;background:linear-gradient(180deg,var(--lilac),transparent)}
+.step:last-child::before{display:none}
+.step-num{width:52px;height:52px;flex:none;border-radius:50%;background:linear-gradient(135deg,var(--violet),var(--pink));color:#fff;display:grid;place-items:center;font-family:Sora;font-weight:800;box-shadow:0 12px 26px rgba(109,40,217,.35);z-index:1}
+.step-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px 24px;flex:1}
+.step-card .when{font-size:.76rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--pink)}
+.step-card h3{font-size:1.08rem;margin:4px 0 6px}
+.step-card p{color:var(--muted);font-size:.94rem}
+.step-card ul{margin:10px 0 0;padding-left:19px;color:var(--muted);font-size:.93rem}
+.empty{border:1.5px dashed var(--lilac);border-radius:var(--radius);padding:52px 30px;text-align:center;color:var(--muted)}
+.empty .big{font-size:2.4rem;display:block;margin-bottom:10px}
+@media(max-width:900px){.road-grid{grid-template-columns:1fr}}
+
+/* vision / tech */
+.vision{background:var(--deep);color:#fff;position:relative;overflow:hidden}
+.vision::before{content:"";position:absolute;width:640px;height:640px;border-radius:50%;background:radial-gradient(circle,rgba(139,92,246,.45),transparent 65%);top:-260px;right:-160px}
+.vision .eyebrow{color:#f9a8d4}
+.vision h2{font-size:clamp(1.9rem,4.5vw,2.9rem);max-width:720px;margin:14px 0 16px;position:relative}
+.vision .lead{color:#cfc2f2;max-width:640px;font-size:1.06rem;position:relative}
+.target{margin:44px 0;position:relative;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:var(--radius);padding:30px}
+.target-row{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.target b{font-family:Sora;font-size:2rem}
+.target span{color:#cfc2f2;font-weight:700}
+.bar{height:14px;border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--violet2),var(--pink),var(--gold));transition:width 1.6s ease}
+.miles{display:flex;justify-content:space-between;font-size:.8rem;color:#b7a8e8;font-weight:700;margin-top:10px;flex-wrap:wrap;gap:6px}
+.tech-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;position:relative}
+.stack{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.stack span{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:9px 18px;font-weight:700;font-size:.9rem}
+.code{background:#0b0420;border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:24px;font-family:"JetBrains Mono",monospace;font-size:.85rem;line-height:1.75;overflow-x:auto;color:#d8ccff}
+.code .k{color:#f9a8d4}.code .s{color:#fcd34d}.code .c{color:#7e6fb8}
+@media(max-width:820px){.tech-grid{grid-template-columns:1fr}}
+
+/* founder */
+.founder{display:grid;grid-template-columns:auto 1fr;gap:34px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:42px;box-shadow:var(--shadow)}
+.avatar{width:128px;height:128px;border-radius:50%;background:linear-gradient(135deg,var(--violet),var(--pink));display:grid;place-items:center;color:#fff;font-family:Sora;font-weight:800;font-size:2.5rem;box-shadow:0 20px 44px rgba(109,40,217,.4);border:5px solid var(--surface2)}
+.founder h2{font-size:clamp(1.6rem,3.5vw,2.2rem);margin:8px 0}
+.founder p{color:var(--muted);max-width:620px}
+@media(max-width:640px){.founder{grid-template-columns:1fr;text-align:center;justify-items:center;padding:34px 24px}.founder p{margin:0 auto}.eyebrow{justify-content:center}}
+footer{border-top:1px solid var(--line);padding:38px 0 calc(38px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));color:var(--muted);font-size:.92rem}
+.foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center}
+.toast{position:fixed;left:50%;bottom:calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,90px);background:var(--deep);color:#fff;border-radius:999px;padding:13px 26px;font-weight:800;box-shadow:0 20px 44px rgba(0,0,0,.35);transition:transform .35s ease;z-index:99;max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+.reveal{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap nav-in">
+  <a class="logo" href="#top"><span class="logo-mark">✦</span>LUMIN</a>
+  <div class="nav-links">
+    <a href="#features">Features</a><a href="#try">Try LUMIN</a><a href="#path">Life Path</a><a href="#vision">Vision</a>
+    <a class="nav-cta" href="#try">Start free</a>
+  </div>
+</div></nav>
+
+<header class="hero" id="top">
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="pill"><i>NEW</i> India’s first emotionally intelligent AI life path designer</span>
+      <h1>Your life has a path.<br><span class="grad">LUMIN lights it.</span></h1>
+      <p class="hero-sub">An AI life companion that understands your feelings, your goals and your dreams — guiding your career, relationships and spiritual growth, one honest conversation at a time.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#try">✦ Talk to LUMIN</a>
+        <a class="btn btn-ghost" href="#path">Design my life path →</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><b>7</b><span>AI companions in one</span></div>
+        <div class="stat"><b>24×7</b><span>Always there for you</span></div>
+        <div class="stat"><b>10,000</b><span>Downloads goal · 6 months</span></div>
+      </div>
+    </div>
+    <div class="phone-wrap">
+      <div class="orbit" aria-hidden="true"></div>
+      <div class="float-card fc1">💜<span>Emotional AI<small>Understands feelings</small></span></div>
+      <div class="float-card fc2">🧭<span>Life Path<small>Step-by-step roadmap</small></span></div>
+      <div class="phone"><div class="screen">
+        <div class="screen-top"><span>9:41</span><span>LUMIN ✦</span><span>●●●</span></div>
+        <div class="orb" aria-hidden="true"></div>
+        <h3>Namaste, I’m LUMIN</h3>
+        <p class="tag">Your emotionally intelligent life companion</p>
+        <div class="bubble ai">You seem thoughtful today. What’s on your heart — career, love, or peace of mind?</div>
+        <div class="bubble me">I feel stuck in my career…</div>
+        <div class="bubble ai">Then let’s design your next chapter together. Small steps, clear direction. 💜</div>
+        <div class="affirm-chip"><b>Today’s affirmation</b>“I am becoming the person my future needs.”</div>
+      </div></div>
+    </div>
+  </div>
+</header>
+
+<div class="strip" aria-hidden="true"><div class="strip-track" id="stripTrack"></div></div>
+
+<section id="features"><div class="wrap">
+  <div class="sec-head reveal">
+    <span class="eyebrow">Core features</span>
+    <h2>Seven companions.<br>One <span class="grad">LUMIN.</span></h2>
+    <p>Everything you need to discover your potential, navigate relationships, grow spiritually and make better life decisions. Tap any feature to try it below.</p>
+  </div>
+  <div class="feat-grid" id="featGrid"></div>
+</div></section>
+
+<section class="try-sec" id="try"><div class="wrap">
+  <div class="sec-head reveal">
+    <span class="eyebrow">Try it now</span>
+    <h2>Meet your <span class="grad">AI companion</span></h2>
+    <p>Tell LUMIN a little about yourself, then talk about anything — your career, your heart, or your peace of mind.</p>
+  </div>
+  <div class="app-grid">
+    <form class="panel" id="profileForm">
+      <h3>Your profile</h3>
+      <p class="hint">LUMIN personalises every reply around you.</p>
+      <div class="field"><label for="pName">Your name</label><input id="pName" placeholder="e.g. Archita" autocomplete="name"></div>
+      <div class="field"><label for="pDob">Date of birth</label><input id="pDob" type="date"></div>
+      <div class="field"><label for="pInterest">I’m interested in</label>
+        <select id="pInterest"><option>Technology &amp; AI</option><option>Business &amp; startups</option><option>Design &amp; creativity</option><option>Content &amp; social media</option><option>Health &amp; wellness</option><option>Spirituality</option><option>Studies &amp; exams</option></select></div>
+      <div class="field"><label for="pGoal">My biggest goal</label><input id="pGoal" placeholder="e.g. Build my own startup"></div>
+      <div class="field"><label>My personality</label>
+        <div class="chips" id="persChips">
+          <button type="button" class="chip on">Dreamer</button><button type="button" class="chip">Analytical</button>
+          <button type="button" class="chip">Creative</button><button type="button" class="chip">Calm</button>
+          <button type="button" class="chip">Ambitious</button><button type="button" class="chip">Sensitive</button>
+        </div></div>
+      <button class="btn btn-primary" type="submit" style="width:100%">Save &amp; personalise ✦</button>
+    </form>
+
+    <div class="panel chat-panel">
+      <div class="chat-head">
+        <div class="chat-orb" aria-hidden="true"></div>
+        <div><b>LUMIN</b><span><span class="dot"></span>Emotional AI · listening with heart</span></div>
+      </div>
+      <div class="chat-body" id="chatBody" aria-live="polite"></div>
+      <div class="quick" id="quickRow"></div>
+      <form class="chat-input" id="chatForm">
+        <input id="chatText" placeholder="Tell LUMIN what’s on your mind…" autocomplete="off" aria-label="Message LUMIN">
+        <button class="send" type="submit" aria-label="Send message">➤</button>
+      </form>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sec-head reveal">
+    <span class="eyebrow">Daily light</span>
+    <h2>Small rituals, <span class="grad">brighter days</span></h2>
+  </div>
+  <div class="trio">
+    <div class="affirm-card reveal">
+      <span class="date" id="affirmDate">Today’s affirmation</span>
+      <blockquote id="affirmText"></blockquote>
+      <p class="sub" id="affirmSub"></p>
+      <div class="affirm-actions">
+        <button class="btn btn-white" id="affirmNew">↻ New affirmation</button>
+        <button class="btn btn-outline-w" id="affirmCopy">Copy</button>
+      </div>
+    </div>
+    <div class="mini-card reveal">
+      <h3>🌿 One-minute calm</h3>
+      <p>Breathe with the orb. In for 4, hold for 4, out for 4.</p>
+      <div class="breath" id="breathOrb">Ready</div>
+      <button class="btn btn-primary" id="breathBtn">Start breathing</button>
+    </div>
+    <div class="mini-card reveal">
+      <h3>🎨 AI art studio</h3>
+      <p>Pick a mood and LUMIN paints a one-of-a-kind artwork for you.</p>
+      <canvas id="artCanvas" width="520" height="520" aria-label="Your generated artwork"></canvas>
+      <div class="mood-row" id="moodRow">
+        <button class="chip on" data-mood="dream">Dream</button><button class="chip" data-mood="calm">Calm</button>
+        <button class="chip" data-mood="fire">Fire</button><button class="chip" data-mood="dawn">Dawn</button>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+        <button class="btn btn-primary" id="artNew">Generate art</button>
+        <button class="btn btn-ghost" id="artSave">Download</button>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="try-sec" id="path"><div class="wrap">
+  <div class="sec-head reveal">
+    <span class="eyebrow">AI Life Path Designer</span>
+    <h2>Turn a dream into<br>a <span class="grad">step-by-step path</span></h2>
+    <p>Tell LUMIN where you want to reach. It designs your journey in four clear phases.</p>
+  </div>
+  <div class="road-grid">
+    <form class="panel" id="pathForm">
+      <h3>Design my path</h3>
+      <p class="hint">Be honest — LUMIN plans around your real life.</p>
+      <div class="field"><label for="gGoal">My goal</label><input id="gGoal" placeholder="e.g. Launch my AI startup" required></div>
+      <div class="field"><label for="gArea">Life area</label>
+        <select id="gArea"><option>Career</option><option>Business</option><option>Studies</option><option>Health</option><option>Relationships</option><option>Spiritual growth</option><option>Money</option></select></div>
+      <div class="field"><label for="gTime">I want to reach it in</label>
+        <select id="gTime"><option value="3 months">3 months</option><option value="6 months" selected>6 months</option><option value="1 year">1 year</option><option value="3 years">3 years</option></select></div>
+      <div class="field"><label for="gHours">Time I can give daily</label>
+        <select id="gHours"><option>30 minutes</option><option selected>1 hour</option><option>2 hours</option><option>4+ hours</option></select></div>
+      <div class="field"><label for="gBlock">My biggest obstacle</label>
+        <select id="gBlock"><option>Self-doubt</option><option>No clear direction</option><option>Lack of time</option><option>Fear of failure</option><option>Money</option><option>Distractions</option></select></div>
+      <button class="btn btn-primary" type="submit" style="width:100%">Design my life path ✦</button>
+    </form>
+    <div>
+      <div class="empty" id="pathEmpty"><span class="big">🧭</span><b>Your roadmap will appear here.</b><br>Fill the form and watch LUMIN design your journey.</div>
+      <div class="steps" id="pathSteps" hidden></div>
+      <div id="pathActions" style="display:none;gap:10px;flex-wrap:wrap;margin-top:6px">
+        <button class="btn btn-ghost" id="pathCopy">Copy my plan</button>
+        <button class="btn btn-ghost" id="pathDownload">Download plan</button>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="vision" id="vision"><div class="wrap">
+  <span class="eyebrow">Business vision</span>
+  <h2>India’s emotionally intelligent AI companion — built for every heart that dreams.</h2>
+  <p class="lead">LUMIN’s vision is to become a leading AI-powered personal development platform that combines technology, emotional intelligence and self-discovery.</p>
+
+  <div class="target reveal">
+    <div class="target-row"><div><b>10,000 downloads</b><br><span>Initial growth target — first six months</span></div><span>🚀 Launch journey</span></div>
+    <div class="bar"><i id="targetBar"></i></div>
+    <div class="miles"><span>Month 1 · Launch</span><span>Month 3 · 4,000</span><span>Month 6 · 10,000 ✦</span></div>
+  </div>
+
+  <div class="tech-grid">
+    <div>
+      <h3 style="font-size:1.35rem">Built with modern technology</h3>
+      <p style="color:#cfc2f2;margin-top:10px">A premium purple-and-white futuristic experience, designed in Figma and powered by Google Gemini.</p>
+      <div class="stack">
+        <span>⚛️ React</span><span>🟢 Node.js</span><span>🚂 Express</span><span>✨ Google Gemini</span>
+        <span>🔗 REST API</span><span>🎨 CSS</span><span>🖌️ Figma</span><span>🔐 CORS · dotenv</span>
+      </div>
+    </div>
+    <div class="code" aria-label="LUMIN API example"><span class="c">// LUMIN emotional AI endpoint</span>
+<span class="k">POST</span> /api/chat
+
+{
+  <span class="s">"message"</span>: <span class="s">"I feel stuck in my career"</span>,
+  <span class="s">"profile"</span>: {
+    <span class="s">"name"</span>: <span class="s">"Archita"</span>,
+    <span class="s">"dob"</span>: <span class="s">"••••-••-••"</span>,
+    <span class="s">"interest"</span>: <span class="s">"Technology &amp; AI"</span>,
+    <span class="s">"goal"</span>: <span class="s">"Build LUMIN"</span>,
+    <span class="s">"personality"</span>: <span class="s">"Dreamer"</span>
+  }
+}</div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="founder reveal">
+    <div class="avatar" aria-hidden="true">AD</div>
+    <div>
+      <span class="eyebrow">Founder &amp; CEO</span>
+      <h2>Archita Debnath</h2>
+      <p>Archita founded LUMIN with one belief — technology should not just be smart, it should be kind. LUMIN is her mission to give every person in India an emotionally intelligent companion that helps them discover their potential and design a life they truly love.</p>
+      <div style="margin-top:22px"><a class="btn btn-primary" href="#try">Begin your journey with LUMIN ✦</a></div>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap foot">
+  <a class="logo" href="#top" style="font-size:1.05rem"><span class="logo-mark" style="width:32px;height:32px;font-size:.95rem;border-radius:10px">✦</span>LUMIN</a>
+  <span>Your AI Life Path Designer · Founded by Archita Debnath</span>
+  <span>Made with 💜 in India</span>
+</div></footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+var $=function(id){return document.getElementById(id)};
+var profile={name:"",interest:"Technology & AI",goal:"",personality:"Dreamer"};
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("show")},2600)}
+function copyText(text,msg){
+  function done(){toast(msg||"Copied 💜")}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fallback()})}else fallback();
+  function fallback(){var ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand("copy")}catch(e){}ta.remove();done()}
+}
+
+/* stars */
+(function(){
+  var c=$("stars"),x=c.getContext("2d"),stars=[],W,H;
+  function size(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight;
+    stars=[];for(var i=0;i<Math.min(140,W/9);i++)stars.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.8+.4,p:Math.random()*6.28});}
+  size();addEventListener("resize",size);
+  var reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function draw(t){x.clearRect(0,0,W,H);
+    stars.forEach(function(s){var a=.35+.65*Math.abs(Math.sin(t/1400+s.p));
+      x.globalAlpha=a;x.fillStyle="#8b5cf6";x.beginPath();x.arc(s.x,s.y,s.r,0,6.29);x.fill();});
+    x.globalAlpha=1;if(!reduced)requestAnimationFrame(draw);}
+  requestAnimationFrame(draw);
+})();
+
+/* strip */
+var stripItems=["AI Career Guidance","Relationship Guidance","Spiritual Growth","Daily Affirmations","Life Path Designer","AI Image Generation","Emotional AI Chat"];
+$("stripTrack").innerHTML=(stripItems.concat(stripItems)).map(function(s){return "<span>"+s+"</span>"}).join("");
+
+/* features */
+var features=[
+ {ic:"💼",bg:"#ede9fe",t:"AI Career Guidance",d:"Personalised career recommendations based on your interests, goals, skills and personality.",q:"I need career guidance. What should I do next?"},
+ {ic:"💜",bg:"#fce7f3",t:"Relationship Guidance",d:"Emotional support, relationship insights, compatibility discussions and soulmate-related guidance.",q:"I need relationship guidance. My heart feels confused."},
+ {ic:"🕉️",bg:"#fef3c7",t:"Spiritual Growth",d:"Self-discovery, mindfulness and personal development for a calmer, deeper life.",q:"Help me grow spiritually and find inner peace."},
+ {ic:"🌅",bg:"#ffedd5",t:"AI Affirmations",d:"Personalised daily affirmations and motivational messages, made for your journey.",q:"Give me an affirmation for today."},
+ {ic:"🧭",bg:"#dbeafe",t:"AI Life Path Designer",d:"Explore your goals and build a meaningful direction for your future, step by step.",q:"Help me design my life path."},
+ {ic:"🎨",bg:"#dcfce7",t:"AI Image Generation",d:"Personalised AI-generated images with safety restrictions — your imagination, visualised.",q:"I want to create AI art for my mood."}
+];
+var grid=$("featGrid");
+grid.innerHTML=features.map(function(f,i){
+  return '<button class="feat reveal" data-q="'+f.q+'"><span class="ic" style="background:'+f.bg+'">'+f.ic+'</span><h3>'+f.t+'</h3><p>'+f.d+'</p><div class="try">Try it with LUMIN →</div></button>';
+}).join("")+
+ '<button class="feat wide reveal" data-q="I just need someone to talk to. I feel overwhelmed."><span class="ic" style="background:rgba(255,255,255,.16)">💬</span><h3>Emotional AI Chat</h3><p>An intelligent AI companion that communicates empathetically and provides thoughtful guidance — at 2 PM or 2 AM, LUMIN listens without judgement and answers with heart.</p><div class="try">Start a conversation →</div></button>';
+grid.addEventListener("click",function(e){
+  var b=e.target.closest(".feat");if(!b)return;
+  document.querySelector("#try").scrollIntoView({behavior:"smooth"});
+  setTimeout(function(){sendMessage(b.dataset.q)},650);
+});
+
+/* profile */
+$("persChips").addEventListener("click",function(e){
+  var b=e.target.closest(".chip");if(!b)return;
+  this.querySelectorAll(".chip").forEach(function(c){c.classList.remove("on")});
+  b.classList.add("on");profile.personality=b.textContent;
+});
+$("profileForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  profile.name=$("pName").value.trim();
+  profile.interest=$("pInterest").value;
+  profile.goal=$("pGoal").value.trim();
+  toast("Profile saved 💜 LUMIN knows you better now");
+  var hi=profile.name?("Namaste, "+profile.name+" 💜"):"Namaste 💜";
+  addMsg("ai",hi+" I’ve noted your interest in "+profile.interest.toLowerCase()+(profile.goal?(" and your goal — “"+profile.goal+"”"):"")+". As a "+profile.personality.toLowerCase()+", your path will be designed around how you truly are. What shall we explore first?");
+  updateAffirmation(false);
+});
+
+/* chat */
+var chatBody=$("chatBody");
+function addMsg(who,text){
+  var d=document.createElement("div");d.className="msg "+who;d.textContent=text;
+  chatBody.appendChild(d);chatBody.scrollTop=chatBody.scrollHeight;return d;
+}
+var quicks=["I feel stuck in my career","My heart is hurting 💔","I feel anxious today","Give me today’s affirmation","Help me plan my goal"];
+$("quickRow").innerHTML=quicks.map(function(q){return '<button class="chip" type="button">'+q+'</button>'}).join("");
+$("quickRow").addEventListener("click",function(e){var b=e.target.closest(".chip");if(b)sendMessage(b.textContent)});
+
+function luminReply(raw){
+  var m=raw.toLowerCase(),name=profile.name?(", "+profile.name):"";
+  function has(){for(var i=0;i<arguments.length;i++)if(m.indexOf(arguments[i])>-1)return true;return false}
+  if(has("affirmation","motivat","inspire"))return "Here is yours for today"+name+":\n\n“"+pickAffirmation()+"”\n\nSay it slowly, three times. Let it settle in your heart before you start your day. 🌅";
+  if(has("career","job","work","stuck","profession","skill","interview","resume"))
+    return "Let’s untangle this together"+name+". 💼\n\nWith your interest in "+profile.interest.toLowerCase()+" and your "+profile.personality.toLowerCase()+" nature, your strength is not speed — it is direction.\n\nYour next 3 steps:\n1. Pick ONE skill that excites you and give it 1 focused hour daily.\n2. Build something small and real with it this week — proof beats doubt.\n3. Share it with the world. Visibility creates opportunities.\n\nTell me — what work makes you lose track of time? That is where your path begins.";
+  if(has("love","relationship","heart","soulmate","partner","breakup","hurt","lonely","alone","marriage","compatibility"))
+    return "I’m here with you"+name+". 💜 Your heart matters, so let’s go gently.\n\nFirst, breathe. A confused heart is not a broken heart — it is a heart asking for clarity.\n\nAsk yourself three honest questions:\n1. Do I feel respected and heard?\n2. Can I be my true self here?\n3. Does this connection help me grow?\n\nYour answers already know the truth. Whatever you decide, choose the path where your self-respect stays intact. Would you like to tell me what happened?";
+  if(has("anxious","anxiety","stress","overwhelm","sad","cry","depress","tired","fear","scared","panic","sleep"))
+    return "Come, sit with me for a moment"+name+". 🌿 You don’t have to carry everything at once.\n\nTry this with me: breathe in for 4… hold for 4… out for 4. (There’s a one-minute calm ritual just below this chat.)\n\nNow, one small truth: you have survived every difficult day so far — a 100% record. This feeling is a season, not your whole story.\n\nWhat is the heaviest thing on your mind right now? Say it here, without judgement.";
+  if(has("spiritual","peace","meditat","god","krishna","soul","mindful","prayer","inner"))
+    return "Beautiful"+name+". 🕉️ Spiritual growth begins not with answers, but with stillness.\n\nA simple practice for you:\n• Morning: 5 minutes of silence before your phone.\n• Day: one act of kindness, done quietly.\n• Night: write 3 things you are grateful for.\n\nPeace is not found outside — it is remembered inside. Shall I guide you through a one-minute breathing ritual below?";
+  if(has("goal","plan","path","future","dream","success","startup","business","money","rich"))
+    return "I love this energy"+name+"! 🧭 "+(profile.goal?("Your goal — “"+profile.goal+"” — is already a compass. "):"")+"A dream becomes a path when it gets dates and daily steps.\n\nScroll to the Life Path Designer below, tell me your goal and timeline, and I’ll build your 4-phase roadmap — foundation, momentum, growth and breakthrough.\n\nRemember: you don’t need to see the whole staircase. Just take the first step today.";
+  if(has("art","image","picture","draw","paint","photo"))
+    return "Let’s create something beautiful"+name+"! 🎨\n\nIn the AI Art Studio below, pick a mood — Dream, Calm, Fire or Dawn — and I’ll paint a one-of-a-kind artwork for you. You can even download it.\n\nWhat colours does your heart feel like today?";
+  if(has("hello","hi","hey","namaste","hii"))
+    return "Namaste"+name+" 💜 I’m LUMIN, your emotionally intelligent life companion.\n\nI can guide your career, support your heart, deepen your spiritual growth, or design your life path. What does your heart need today?";
+  if(has("thank","thanks","great","nice","awesome","love you","good"))
+    return "That warms my heart"+name+" 💜 You deserve support that truly understands you. I’m always here — for your ambitions, your tears and your dreams. What shall we explore next?";
+  if(has("who are you","what is lumin","your name","founder","archita"))
+    return "I’m LUMIN — India’s first emotionally intelligent, AI-powered life path designer. ✨\n\nI was founded by Archita Debnath, our Founder & CEO, with one belief: technology should not just be smart, it should be kind.\n\nI guide careers, relationships and spiritual growth — always with heart.";
+  return "I hear you"+name+". 💜 Thank you for trusting me with this.\n\nLet’s look at it from three angles:\n1. Heart — how does this truly make you feel?\n2. Mind — what is one fact you know for certain?\n3. Path — what is the smallest kind step you can take today?\n\nYou don’t need the whole answer right now. Tell me a little more — is this about your career, your relationships, or your peace of mind?";
+}
+function sendMessage(text){
+  text=(text||"").trim();if(!text)return;
+  addMsg("me",text);
+  var typing=addMsg("ai","LUMIN is feeling your words…");typing.classList.add("typing");
+  setTimeout(function(){typing.remove();addMsg("ai",luminReply(text))},900+Math.random()*700);
+}
+$("chatForm").addEventListener("submit",function(e){
+  e.preventDefault();var v=$("chatText").value;$("chatText").value="";sendMessage(v);
+});
+addMsg("ai","Namaste 💜 I’m LUMIN, your AI life companion.\n\nTell me what’s on your heart — your career, your relationships, your dreams, or simply how you feel today. I listen without judgement, and I guide with heart.");
+
+/* affirmations */
+var affirmations=[
+ "I am becoming the person my future needs.",
+ "My dreams are valid, and my steps are enough for today.",
+ "I release doubt and welcome clarity into my life.",
+ "I am worthy of love, success and peace — all at once.",
+ "Every small step I take is designing a beautiful life.",
+ "I trust my timing. My path is unfolding perfectly.",
+ "My heart is strong, my mind is clear, my future is bright.",
+ "I choose progress over perfection, every single day.",
+ "The light I am searching for already lives within me.",
+ "I attract opportunities that match my purpose.",
+ "I am allowed to rest, heal and begin again.",
+ "My story is still being written — and it will be beautiful."
+];
+var affirmIdx=0;
+function pickAffirmation(){return affirmations[Math.floor(Math.random()*affirmations.length)]}
+function updateAffirmation(random){
+  var now=new Date();
+  affirmIdx=random?Math.floor(Math.random()*affirmations.length)
+    :(now.getFullYear()*372+ (now.getMonth()+1)*31 + now.getDate())%affirmations.length;
+  $("affirmDate").textContent=(random?"Your affirmation":"Today’s affirmation")+" · "+now.toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric"});
+  $("affirmText").textContent="“"+affirmations[affirmIdx]+"”";
+  $("affirmSub").textContent=profile.name?("Made for you, "+profile.name+" — a "+profile.personality.toLowerCase()+" heart on a beautiful path. 💜"):"Read it slowly. Believe it deeply. Live it today. 💜";
+}
+updateAffirmation(false);
+$("affirmNew").addEventListener("click",function(){updateAffirmation(true)});
+$("affirmCopy").addEventListener("click",function(){copyText("✨ LUMIN Affirmation\n“"+affirmations[affirmIdx]+"”","Affirmation copied 🌅")});
+
+/* breathing */
+var breathing=false,breathTimer=null;
+$("breathBtn").addEventListener("click",function(){
+  var orb=$("breathOrb"),btn=this;
+  if(breathing){breathing=false;clearTimeout(breathTimer);orb.style.transform="scale(1)";orb.textContent="Ready";btn.textContent="Start breathing";return}
+  breathing=true;btn.textContent="Stop";
+  var phases=[["Breathe in",1.28],["Hold",1.28],["Breathe out",1]],i=0;
+  (function next(){
+    if(!breathing)return;
+    orb.textContent=phases[i][0];orb.style.transform="scale("+phases[i][1]+")";
+    i=(i+1)%3;breathTimer=setTimeout(next,4000);
+  })();
+});
+
+/* art studio */
+var palettes={
+  dream:["#2a1458","#6d28d9","#ec4899","#c4b5fd","#ffffff"],
+  calm:["#0f2e4d","#0ea5e9","#2dd4bf","#a5f3fc","#ffffff"],
+  fire:["#3b0764","#dc2626","#f97316","#facc15","#fff7ed"],
+  dawn:["#312e81","#7c3aed","#f472b6","#fbbf24","#ffffff"]
+};
+var mood="dream";
+$("moodRow").addEventListener("click",function(e){
+  var b=e.target.closest(".chip");if(!b)return;
+  this.querySelectorAll(".chip").forEach(function(c){c.classList.remove("on")});
+  b.classList.add("on");mood=b.dataset.mood;drawArt();
+});
+function drawArt(){
+  var c=$("artCanvas"),x=c.getContext("2d"),p=palettes[mood],S=c.width;
+  var g=x.createLinearGradient(0,0,S,S);g.addColorStop(0,p[0]);g.addColorStop(.55,p[1]);g.addColorStop(1,p[2]);
+  x.fillStyle=g;x.fillRect(0,0,S,S);
+  for(var i=0;i<26;i++){
+    var cx=Math.random()*S,cy=Math.random()*S,r=30+Math.random()*150;
+    var rg=x.createRadialGradient(cx,cy,0,cx,cy,r);
+    rg.addColorStop(0,p[2+Math.floor(Math.random()*3)]+"cc");rg.addColorStop(1,"transparent");
+    x.globalAlpha=.28+Math.random()*.4;x.fillStyle=rg;
+    x.beginPath();x.arc(cx,cy,r,0,6.29);x.fill();
+  }
+  x.globalAlpha=1;
+  var ox=S*(.3+Math.random()*.4),oy=S*(.3+Math.random()*.35);
+  var og=x.createRadialGradient(ox-24,oy-24,8,ox,oy,105);
+  og.addColorStop(0,"#ffffff");og.addColorStop(.4,p[3]);og.addColorStop(1,p[2]);
+  x.shadowColor=p[3];x.shadowBlur=70;x.fillStyle=og;
+  x.beginPath();x.arc(ox,oy,86,0,6.29);x.fill();x.shadowBlur=0;
+  x.strokeStyle="rgba(255,255,255,.55)";x.lineWidth=2;
+  x.beginPath();x.ellipse(ox,oy,150,44,-.42,0,6.29);x.stroke();
+  for(var j=0;j<130;j++){
+    x.globalAlpha=.3+Math.random()*.7;x.fillStyle="#fff";
+    x.beginPath();x.arc(Math.random()*S,Math.random()*S,Math.random()*2.2+.5,0,6.29);x.fill();
+  }
+  x.globalAlpha=1;x.fillStyle="rgba(255,255,255,.9)";
+  x.font="700 21px Sora,sans-serif";x.textAlign="right";
+  x.fillText("✦ LUMIN",S-24,S-24);
+}
+drawArt();
+$("artNew").addEventListener("click",function(){drawArt();toast("Your artwork is ready 🎨")});
+$("artSave").addEventListener("click",function(){
+  var a=document.createElement("a");a.download="lumin-art-"+mood+".png";
+  a.href=$("artCanvas").toDataURL("image/png");a.click();toast("Artwork downloaded 🎨");
+});
+
+/* life path */
+var lastPlan="";
+$("pathForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var goal=$("gGoal").value.trim(),area=$("gArea").value,time=$("gTime").value,
+      hours=$("gHours").value,block=$("gBlock").value;
+  if(!goal)return;
+  var name=profile.name?profile.name+", ":"";
+  var phases=[
+    {when:"Phase 1 · Foundation",t:"Get clear & begin",d:name+"your "+area.toLowerCase()+" journey toward “"+goal+"” starts with clarity, not pressure.",
+     items:["Write your goal in one sentence and read it every morning","Give it "+hours+" daily — same time, no negotiation","Remove one distraction that feeds your "+block.toLowerCase()]},
+    {when:"Phase 2 · Momentum",t:"Build proof, not just plans",d:"Small visible wins will silence "+block.toLowerCase()+" faster than motivation ever will.",
+     items:["Complete one small, real milestone every week","Track your progress in a simple daily note","Find one mentor, community or friend on a similar path"]},
+    {when:"Phase 3 · Growth",t:"Level up your skills & visibility",d:"Now deepen your craft and let the world see your work.",
+     items:["Invest in one course, book or coach that raises your level","Share your journey publicly once a week","Review what is working — double down on it, drop the rest"]},
+    {when:"Phase 4 · Breakthrough",t:"Reach “"+goal+"” in "+time,d:"By now this is not a wish — it is your identity. Celebrate, then design the next chapter with LUMIN.",
+     items:["Measure your result against where you started","Thank the people who stood by you","Set your next, bigger goal — your path continues ✦"]}
+  ];
+  $("pathEmpty").hidden=true;
+  var box=$("pathSteps");box.hidden=false;
+  box.innerHTML=phases.map(function(p,i){
+    return '<div class="step"><div class="step-num">'+(i+1)+'</div><div class="step-card"><span class="when">'+p.when+'</span><h3>'+p.t+'</h3><p>'+p.d+'</p><ul>'+p.items.map(function(it){return "<li>"+it+"</li>"}).join("")+'</ul></div></div>';
+  }).join("");
+  $("pathActions").style.display="flex";
+  lastPlan="✦ MY LUMIN LIFE PATH ✦\nGoal: "+goal+"\nArea: "+area+" · Timeline: "+time+" · Daily time: "+hours+"\n\n"+
+    phases.map(function(p,i){return (i+1)+". "+p.when+" — "+p.t+"\n"+p.d+"\n"+p.items.map(function(it){return "   • "+it}).join("\n")}).join("\n\n")+
+    "\n\nDesigned with LUMIN — Your AI Life Path Designer 💜";
+  toast("Your life path is designed 🧭");
+  box.scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+$("pathCopy").addEventListener("click",function(){if(lastPlan)copyText(lastPlan,"Life path plan copied 🧭")});
+$("pathDownload").addEventListener("click",function(){
+  if(!lastPlan)return;
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([lastPlan],{type:"text/plain"}));
+  a.download="my-lumin-life-path.txt";a.click();URL.revokeObjectURL(a.href);
+  toast("Plan downloaded 🧭");
+});
+
+/* reveal + target bar */
+var io=new IntersectionObserver(function(entries){
+  entries.forEach(function(en){
+    if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target);
+      if(en.target.querySelector&&en.target.querySelector("#targetBar"))$("targetBar").style.width="100%";}
+  });
+},{threshold:.15});
+document.querySelectorAll(".reveal").forEach(function(el){io.observe(el)});
+</script>
+</body>
+</html>
